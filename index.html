@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greener Scene Landscaping</title>
+  <style>
+    :root {
+      --green-900: #103a21;
+      --green-800: #14532d;
+      --green-700: #166534;
+      --green-600: #15803d;
+      --green-100: #dcfce7;
+      --green-50: #f0fdf4;
+      --dark: #111827;
+      --gray-700: #374151;
+      --gray-600: #4b5563;
+      --gray-500: #6b7280;
+      --gray-200: #e5e7eb;
+      --gray-100: #f9fafb;
+      --white: #ffffff;
+      --shadow: 0 10px 30px rgba(0,0,0,0.06);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #fcfffc;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    .top-deals {
+      background: var(--green-900);
+      color: white;
+      padding: 12px 0;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.97);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      backdrop-filter: blur(8px);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      border-radius: 14px;
+      background: white;
+    }
+    .brand-text h1 {
+      font-size: 1.45rem;
+      line-height: 1.05;
+      color: var(--green-800);
+    }
+    .brand-text p {
+      color: var(--gray-500);
+      font-size: 0.92rem;
+      margin-top: 3px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      color: var(--gray-700);
+      font-weight: 700;
+    }
+    .nav-links a:hover { color: var(--green-700); }
+    .btn {
+      display: inline-block;
+      background: var(--green-600);
+      color: white;
+      padding: 13px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--green-700); }
+
+    .hero {
+      padding: 74px 0 46px;
+      background: linear-gradient(180deg, var(--green-50) 0%, #ffffff 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .hero h2 {
+      font-size: clamp(2.4rem, 5vw, 4.5rem);
+      line-height: 1.03;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: var(--gray-600);
+      font-size: 1.08rem;
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .ghost-btn {
+      display: inline-block;
+      padding: 13px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--gray-200);
+      color: var(--gray-700);
+      font-weight: 700;
+      background: white;
+    }
+    .hero-card {
+      background: white;
+      border: 1px solid #dbeee1;
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 26px;
+    }
+    .hero-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+      color: var(--green-800);
+    }
+    .mini-deal {
+      padding: 16px 0;
+      border-top: 1px solid var(--gray-200);
+    }
+    .mini-deal:first-of-type { border-top: none; padding-top: 0; }
+    .mini-deal strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .old-price {
+      color: #9ca3af;
+      text-decoration: line-through;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+    .new-price {
+      color: var(--green-700);
+      font-size: 1.9rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 4px 0 6px;
+    }
+    .mini-deal p {
+      margin: 0;
+      color: var(--gray-600);
+      font-size: 0.96rem;
+    }
+
+    section { padding: 70px 0; }
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+    .section-head span {
+      display: inline-block;
+      color: var(--green-600);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .section-head h3 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+    .section-head p {
+      color: var(--gray-500);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .service-card {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .service-card h4 {
+      font-size: 1.28rem;
+      margin-bottom: 10px;
+      color: var(--green-800);
+    }
+    .service-card p {
+      color: var(--gray-600);
+    }
+
+    .simple-band {
+      background: var(--green-50);
+      border-top: 1px solid #e2f4e7;
+      border-bottom: 1px solid #e2f4e7;
+    }
+    .simple-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .simple-box {
+      background: white;
+      border: 1px solid #d9eee0;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .simple-box strong {
+      display: block;
+      color: var(--green-800);
+      margin-bottom: 6px;
+    }
+    .simple-box p {
+      color: var(--gray-600);
+      font-size: 0.96rem;
+    }
+
+    .service-sheet {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .sheet-box {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .sheet-box h4 {
+      margin-bottom: 14px;
+      color: var(--green-800);
+      font-size: 1.28rem;
+    }
+    .sheet-box ul {
+      padding-left: 18px;
+      color: var(--gray-600);
+    }
+    .sheet-box li { margin-bottom: 10px; }
+
+    .contact-wrap {
+      background: #ffffff;
+      border-top: 1px solid #edf2ef;
+    }
+    .contact-box {
+      max-width: 760px;
+      margin: 0 auto;
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .contact-box h4 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+    .contact-box p {
+      color: var(--gray-500);
+      margin-bottom: 18px;
+    }
+    form {
+      display: grid;
+      gap: 14px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 14px 15px;
+      border: 1px solid #d1d5db;
+      border-radius: 14px;
+      font-size: 1rem;
+      outline: none;
+      background: white;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--green-600);
+      box-shadow: 0 0 0 4px rgba(21,128,61,0.08);
+    }
+    textarea {
+      min-height: 160px;
+      resize: vertical;
+    }
+    .note {
+      font-size: 0.92rem;
+      color: var(--gray-500);
+      margin-top: 8px;
+    }
+
+    footer {
+      background: #0e1722;
+      color: rgba(255,255,255,0.82);
+      text-align: center;
+      padding: 26px 0;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero-grid,
+      .services-grid,
+      .simple-grid,
+      .service-sheet,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding-top: 56px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-deals">
+    Lawn mowing now starts at $45 instead of $55 • Seasonal cleanups now start at $75 instead of $100
+  </div>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="glogo.jpg" alt="Greener Scene Landscaping logo" />
+        <div class="brand-text">
+          <h1>Greener Scene Landscaping</h1>
+          <p>Lawn care and seasonal cleanups</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#sheet">Service Sheet</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn" href="#contact">Get a Quote</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h2>Clean, reliable landscaping for a better-looking property.</h2>
+        <p>
+          Greener Scene Landscaping offers straightforward lawn mowing, seasonal cleanups, and yard care with clear pricing and an easy way to get in touch.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">Request a Quote</a>
+          <a class="ghost-btn" href="#services">View Services</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Current Starting Prices</h3>
+        <div class="mini-deal">
+          <strong>Lawn Mowing</strong>
+          <div class="old-price">Usually starts at $55</div>
+          <div class="new-price">Now from $45</div>
+          <p>Great for routine yard maintenance and keeping the property looking clean.</p>
+        </div>
+        <div class="mini-deal">
+          <strong>Seasonal Cleanups</strong>
+          <div class="old-price">Usually starts at $100</div>
+          <div class="new-price">Now from $75</div>
+          <p>Good for leaves, debris, overgrowth, and general yard refresh work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <span>Services</span>
+        <h3>What we do</h3>
+        <p>Only the main information people need when they land on the page.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <h4>Lawn Mowing</h4>
+          <p>Routine mowing to keep the grass cut, the yard maintained, and the property looking cleaner through the season.</p>
+        </div>
+        <div class="service-card">
+          <h4>Seasonal Cleanups</h4>
+          <p>Cleanup work for leaves, branches, overgrowth, and yard debris to get the property cleaned up fast.</p>
+        </div>
+        <div class="service-card">
+          <h4>Mulch and Bed Cleanup</h4>
+          <p>Mulch touch-ups, weed cleanup, and detail work around beds for a neater front yard and cleaner finish.</p>
+        </div>
+        <div class="service-card">
+          <h4>General Yard Care</h4>
+          <p>Basic outdoor property work to keep things looking maintained and under control.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="simple-band">
+    <div class="container">
+      <div class="simple-grid">
+        <div class="simple-box">
+          <strong>Clear pricing</strong>
+          <p>Visitors see the starting prices right away without searching for them.</p>
+        </div>
+        <div class="simple-box">
+          <strong>Easy booking</strong>
+          <p>The page leads straight into the quote form without extra clutter.</p>
+        </div>
+        <div class="simple-box">
+          <strong>Clean layout</strong>
+          <p>The site is kept simple so the important parts stand out better.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sheet">
+    <div class="container">
+      <div class="section-head">
+        <span>Service Sheet</span>
+        <h3>Quick breakdown</h3>
+        <p>A simple list people can skim fast.</p>
+      </div>
+
+      <div class="service-sheet">
+        <div class="sheet-box">
+          <h4>Routine Services</h4>
+          <ul>
+            <li>Lawn mowing</li>
+            <li>Weekly scheduling</li>
+            <li>Biweekly scheduling</li>
+            <li>General yard upkeep</li>
+          </ul>
+        </div>
+        <div class="sheet-box">
+          <h4>Cleanup Services</h4>
+          <ul>
+            <li>Seasonal cleanups</li>
+            <li>Leaf and debris removal</li>
+            <li>Mulch and bed cleanup</li>
+            <li>Overgrowth and yard refresh work</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-wrap">
+    <div class="container">
+      <div class="section-head" style="max-width:760px; margin:0 auto 24px; text-align:center;">
+        <span>Contact</span>
+        <h3>Request a quote</h3>
+        <p>This site matches a basic HTML setup, so the Formspree Basic HTML method is the right fit here.</p>
+      </div>
+
+      <div class="contact-box">
+        <h4>Get in touch</h4>
+        <p>Fill out the form below and your request will be sent directly through Formspree.</p>
+
+        <form action="https://formspree.io/f/mwvwjjdo" method="POST">
+          <div class="form-row">
+            <input type="text" name="name" placeholder="Your name" required />
+            <input type="email" name="email" placeholder="Your email" required />
+          </div>
+          <div class="form-row">
+            <input type="text" name="phone" placeholder="Your phone number" />
+            <input type="text" name="service" placeholder="Service needed" />
+          </div>
+          <textarea name="message" placeholder="Tell us a little about the job" required></textarea>
+          <button type="submit" class="btn">Send Request</button>
+        </form>
+
+        <div class="note">
+          Form setup used: Basic HTML integration with your Formspree endpoint.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      Greener Scene Landscaping • Lawn care and seasonal cleanups
+    </div>
+  </footer>
+</body>
+</html>
